@@ -1,0 +1,7 @@
+{
+  "synthetic": true,
+  "metrics": {
+    "history_only": 2.5,
+    "with_context": 0.5
+  }
+}
