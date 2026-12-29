@@ -1,0 +1,33 @@
+{
+ "development_sources": [
+  "SZ_TAXI",
+  "ett1",
+  "M_DENSE",
+  "electricity",
+  "bizitobs_l2c",
+  "bitbrains_fast_storage",
+  "LOOP_SEATTLE",
+  "bizitobs_application",
+  "restaurant",
+  "hierarchical_sales"
+ ],
+ "untouched_sources": [
+  "bitbrains_rnd",
+  "bizitobs_service",
+  "solar",
+  "covid_deaths",
+  "kdd_cup_2018_with_missing",
+  "ett2",
+  "temperature_rain_with_missing",
+  "m4_hourly",
+  "saugeenday",
+  "jena_weather"
+ ],
+ "chosen": {
+  "clip": true,
+  "shift": 1,
+  "bump": 0.75,
+  "season": 0,
+  "stretch": 0.25
+ }
+}
