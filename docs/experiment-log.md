@@ -11,3 +11,7 @@ Use the structured effects and seasonal naive Parquet plus its config from Sales
 Weighting the gate by the cost of a wrong choice cut clean relative error from 0.654 to 0.582. With shuffled hints it increased mean error from 0.873 to 0.908. Ignoring effects scored 0.842 in the corrupted arm. Neither learned policy cleared both controls. These effects use the true future.
 
 Run `python scripts/repeated.py --data DIR` with the reliability-study inputs. The follow-up holds five training seeds and the width of 32 fixed. The new objective weights binary cross-entropy by the absolute difference in per-window error, clipped at the development 99th percentile. Derange within groups at seeds 41–50 and verify identical clean controls across repeats. Checkpoint each permutation locally. The repeated draws share the same 10 sources and quantify mismatch variability only. This exploratory comparison reuses the inspected split.
+
+## Allocation closeout
+
+The research step closed when the five-hour Codex allowance reached the reserved 5%. Slurm still had time available. One existing allocation served all eight studies. The work stopped before additional training. The first gate run rejected singleton groups. The repeated study used groups permitting derangement. A loss-weighted objective improved the clean arm and increased error with swapped hints.
