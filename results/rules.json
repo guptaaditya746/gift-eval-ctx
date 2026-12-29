@@ -1,0 +1,412 @@
+{
+ "what": "untouched sources only, relative MASE, lower is better",
+ "examples": 3267,
+ "sources": [
+  "bitbrains_rnd",
+  "bizitobs_service",
+  "solar",
+  "covid_deaths",
+  "kdd_cup_2018_with_missing",
+  "ett2",
+  "temperature_rain_with_missing",
+  "m4_hourly",
+  "saugeenday",
+  "jena_weather"
+ ],
+ "chosen": {
+  "clip": true,
+  "shift": 1,
+  "bump": 0.75,
+  "season": 0,
+  "stretch": 0.25
+ },
+ "score": {
+  "gpt_6_3_astra_hist_macro_micro": {
+   "value": 0.3781,
+   "ci95": [
+    0.2461,
+    0.49
+   ]
+  },
+  "gpt_6_1_sol_hist_macro_micro": {
+   "value": 0.4336,
+   "ci95": [
+    0.2812,
+    0.5643
+   ]
+  },
+  "claude_opus_5_5_hist_macro_micro": {
+   "value": 0.4436,
+   "ci95": [
+    0.2808,
+    0.5826
+   ]
+  },
+  "moirai_agent_hist_macro_micro": {
+   "value": 0.4499,
+   "ci95": [
+    0.2964,
+    0.5829
+   ]
+  },
+  "rules": {
+   "value": 0.5258,
+   "ci95": [
+    0.3452,
+    0.6754
+   ]
+  },
+  "gpt_5_6_sol_hist_macro_micro": {
+   "value": 0.5429,
+   "ci95": [
+    0.3343,
+    0.7327
+   ]
+  },
+  "chronos_3_base_claude_opus_5_5_macro_micro": {
+   "value": 0.5729,
+   "ci95": [
+    0.3977,
+    0.7109
+   ]
+  },
+  "moirai_agent_hist_macro": {
+   "value": 0.7032,
+   "ci95": [
+    0.5329,
+    0.86
+   ]
+  },
+  "claude_opus_4_8_hist_macro_micro": {
+   "value": 0.7399,
+   "ci95": [
+    0.5076,
+    0.9691
+   ]
+  },
+  "gpt_5_6_sol_hist_macro": {
+   "value": 0.7686,
+   "ci95": [
+    0.5431,
+    0.9837
+   ]
+  },
+  "average_cut": {
+   "value": 0.807,
+   "ci95": [
+    0.7398,
+    0.8675
+   ]
+  },
+  "timebraid_6p7b_demo_rewrite_v1": {
+   "value": 0.8093,
+   "ci95": [
+    0.7567,
+    0.8685
+   ]
+  },
+  "tafsut_gift": {
+   "value": 0.8166,
+   "ci95": [
+    0.7645,
+    0.885
+   ]
+  },
+  "tafsut_gift_adapter_future_only_v2": {
+   "value": 0.8173,
+   "ci95": [
+    0.7648,
+    0.8853
+   ]
+  },
+  "chronos_3_base_hist_only": {
+   "value": 0.8296,
+   "ci95": [
+    0.7607,
+    0.8915
+   ]
+  },
+  "average": {
+   "value": 0.8436,
+   "ci95": [
+    0.7674,
+    0.9063
+   ]
+  },
+  "timesfm_3": {
+   "value": 0.8447,
+   "ci95": [
+    0.7837,
+    0.9022
+   ]
+  },
+  "moirai_2": {
+   "value": 0.8517,
+   "ci95": [
+    0.8027,
+    0.8916
+   ]
+  },
+  "tabSutra_39M_v1.0": {
+   "value": 0.8631,
+   "ci95": [
+    0.8163,
+    0.9038
+   ]
+  },
+  "chronos_2": {
+   "value": 0.8643,
+   "ci95": [
+    0.8104,
+    0.9166
+   ]
+  },
+  "gpt_6_3_astra_hist_only": {
+   "value": 0.8676,
+   "ci95": [
+    0.7987,
+    0.9266
+   ]
+  },
+  "toto_2_0_313m": {
+   "value": 0.8686,
+   "ci95": [
+    0.8143,
+    0.9286
+   ]
+  },
+  "gpt_6_1_sol_hist_only": {
+   "value": 0.9001,
+   "ci95": [
+    0.8382,
+    0.9468
+   ]
+  },
+  "claude_opus_5_5_hist_only": {
+   "value": 0.9185,
+   "ci95": [
+    0.8324,
+    0.9777
+   ]
+  },
+  "seasonal_naive": {
+   "value": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "gpt_5_6_sol_hist_only": {
+   "value": 1.025,
+   "ci95": [
+    0.9126,
+    1.1162
+   ]
+  },
+  "claude_opus_4_8_hist_only": {
+   "value": 1.1302,
+   "ci95": [
+    0.9631,
+    1.3273
+   ]
+  },
+  "rules_wrong_effects": {
+   "value": 1.1895,
+   "ci95": [
+    1.0135,
+    1.4036
+   ]
+  }
+ },
+ "rules_minus": {
+  "chronos_2": {
+   "value": -0.3384,
+   "ci95": [
+    -0.5424,
+    -0.1934
+   ]
+  },
+  "chronos_3_base_claude_opus_5_5_macro_micro": {
+   "value": -0.0471,
+   "ci95": [
+    -0.0851,
+    0.0088
+   ]
+  },
+  "chronos_3_base_hist_only": {
+   "value": -0.3037,
+   "ci95": [
+    -0.5149,
+    -0.1513
+   ]
+  },
+  "claude_opus_4_8_hist_macro_micro": {
+   "value": -0.2141,
+   "ci95": [
+    -0.3239,
+    -0.1006
+   ]
+  },
+  "claude_opus_4_8_hist_only": {
+   "value": -0.6044,
+   "ci95": [
+    -0.7874,
+    -0.4158
+   ]
+  },
+  "claude_opus_5_5_hist_macro_micro": {
+   "value": 0.0823,
+   "ci95": [
+    0.025,
+    0.1627
+   ]
+  },
+  "claude_opus_5_5_hist_only": {
+   "value": -0.3926,
+   "ci95": [
+    -0.5658,
+    -0.2452
+   ]
+  },
+  "gpt_5_6_sol_hist_macro": {
+   "value": -0.2428,
+   "ci95": [
+    -0.3434,
+    -0.1366
+   ]
+  },
+  "gpt_5_6_sol_hist_macro_micro": {
+   "value": -0.0171,
+   "ci95": [
+    -0.0732,
+    0.0518
+   ]
+  },
+  "gpt_5_6_sol_hist_only": {
+   "value": -0.4991,
+   "ci95": [
+    -0.643,
+    -0.3595
+   ]
+  },
+  "gpt_6_1_sol_hist_macro_micro": {
+   "value": 0.0922,
+   "ci95": [
+    0.0323,
+    0.1735
+   ]
+  },
+  "gpt_6_1_sol_hist_only": {
+   "value": -0.3743,
+   "ci95": [
+    -0.5727,
+    -0.2135
+   ]
+  },
+  "gpt_6_3_astra_hist_macro_micro": {
+   "value": 0.1478,
+   "ci95": [
+    0.0783,
+    0.2299
+   ]
+  },
+  "gpt_6_3_astra_hist_only": {
+   "value": -0.3417,
+   "ci95": [
+    -0.5291,
+    -0.2003
+   ]
+  },
+  "moirai_2": {
+   "value": -0.3259,
+   "ci95": [
+    -0.5305,
+    -0.1568
+   ]
+  },
+  "moirai_agent_hist_macro": {
+   "value": -0.1773,
+   "ci95": [
+    -0.3024,
+    -0.0555
+   ]
+  },
+  "moirai_agent_hist_macro_micro": {
+   "value": 0.0759,
+   "ci95": [
+    0.0143,
+    0.1591
+   ]
+  },
+  "seasonal_naive": {
+   "value": -0.4742,
+   "ci95": [
+    -0.6548,
+    -0.3246
+   ]
+  },
+  "tabSutra_39M_v1.0": {
+   "value": -0.3373,
+   "ci95": [
+    -0.5329,
+    -0.1826
+   ]
+  },
+  "tafsut_gift": {
+   "value": -0.2908,
+   "ci95": [
+    -0.5205,
+    -0.1165
+   ]
+  },
+  "tafsut_gift_adapter_future_only_v2": {
+   "value": -0.2914,
+   "ci95": [
+    -0.5199,
+    -0.1181
+   ]
+  },
+  "timebraid_6p7b_demo_rewrite_v1": {
+   "value": -0.2834,
+   "ci95": [
+    -0.4943,
+    -0.1269
+   ]
+  },
+  "timesfm_3": {
+   "value": -0.3189,
+   "ci95": [
+    -0.5186,
+    -0.176
+   ]
+  },
+  "toto_2_0_313m": {
+   "value": -0.3427,
+   "ci95": [
+    -0.54,
+    -0.207
+   ]
+  },
+  "average": {
+   "value": -0.3177,
+   "ci95": [
+    -0.5214,
+    -0.1834
+   ]
+  },
+  "average_cut": {
+   "value": -0.2812,
+   "ci95": [
+    -0.4889,
+    -0.1346
+   ]
+  },
+  "rules_wrong_effects": {
+   "value": -0.6637,
+   "ci95": [
+    -1.0099,
+    -0.3636
+   ]
+  }
+ }
+}

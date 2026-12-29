@@ -1,26 +1,66 @@
-# GIFT-Eval-CTX
+# GIFT-Eval-CTX: what is a hint about the future worth?
 
-**When does advance information improve a time series forecast?**
+**Question.** A forecast gets a hint, for example "a peak of this height between step 22 and step 33". Do you need a large language model to use it, or are simple rules enough?
 
-The benchmark pairs series with information available about the forecast period. The demo compares two forecasts using mean absolute scaled error (MASE). The denominator is the mean absolute seasonal difference in the history. Lower is better.
+**Answer so far.** Four simple rules cut the error of standard forecasts by more than a third. They beat some language models that read the same hints, but not the best ones.
 
-**Status** · CPU demonstration with synthetic inputs. Official evaluation pending.
+![Scores on untouched sources](docs/figures/scores.png)
 
-## Quick start
+> **Read this first.** In this benchmark, the hints are made **from the real future**. So this measures how well a method *uses* correct information. It is not real forecasting, and nobody would have these hints in practice.
 
-Use Python 3.11 or newer from the repository root. The demo and tests use the standard library.
+## One example
 
-```bash
-python scripts/demo.py
-python -m unittest discover -s tests -v
+![One example before and after](docs/figures/example.png)
+
+The history cannot show that a peak is coming, so the normal forecast (left) misses it. The hint says: an upward deviation from step 22 to 33 with a known height, then a lower level from step 41. The rules draw both into the forecast (right). The average error falls from 0.206 to 0.139. The rounded shape is still wrong: the hint does not say that the peak comes at the very start.
+
+## How it works
+
+```mermaid
+flowchart LR
+    H["History"] --> B["Average of standard<br/>forecast models"]
+    B --> S["Move to the<br/>new level"]
+    S --> P["Draw peaks<br/>and troughs"]
+    P --> T["Stretch a little<br/>to the named range"]
+    T --> C["Cut to the<br/>named range"]
+    E["Effects<br/>(hints)"] --> S & P & T & C
 ```
 
-The demo prints JSON. The [saved example](results/demo.json) is reproducible without a GPU or a dataset download.
+| Rule | Strength, chosen on 10 development sources |
+|---|---|
+| Move an interval to its new level | 100% |
+| Draw a single peak or trough | 75% |
+| Stretch the forecast to the named range | 25% |
+| Cut everything outside the range | always. The truth lies inside the range, so this can never hurt |
+| Scale the seasonal cycles | tried, did not help, switched off |
 
-## First experiment
+## Results
 
-Pin the dataset revision. Store series IDs, cutoffs, horizons and the timestamp of each context item. Verify that every input was available at forecast time.
+Error relative to the seasonal naive forecast, lower is better. **Ten data sources that were never used for any choice, scored once.**
 
-[Run plan](docs/PLAN.md) · [Ideas log](docs/ideas-log.md) · [Learning notes](NOTES.md) · [Results](results/README.md)
+| Forecast | Score | 95% interval | Rules minus this |
+|---|--:|---|---|
+| **Rules + effects** | **0.526** | 0.345 to 0.675 | |
+| Same forecast without effects | 0.844 | 0.767 to 0.906 | **−0.318** [−0.521, −0.183] |
+| Same rules, effects of another example | 1.190 | 1.014 to 1.404 | **−0.664** [−1.010, −0.364] |
+| Best published language model with effects | 0.378 | 0.246 to 0.490 | +0.148 [+0.078, +0.230] |
 
-[Project page](https://huggingface.co/spaces/Salesforce/GIFT-Eval-CTX) · [Technical reference](https://huggingface.co/datasets/Salesforce/GIFT-CTX)
+- The success rule was [written down before the final check](docs/PLAN.md): better than both controls. **It is met.**
+- With wrong hints the rules are worse than the naive forecast. They trust every hint, which is dangerous in practice.
+- The published scores come from the benchmark's authors and other teams. We ran none of those models. Our scoring gives the same number as the official leaderboard for all 24 entries.
+
+## Run it
+
+```bash
+pip install -e ".[study]"
+python -m unittest discover -s tests -v                       # no data needed
+python scripts/demo.py                                        # tiny made-up example
+hf download Salesforce/GiftEvalCTX --repo-type dataset --revision 3e687c3ef9d6e77a4bc53dff7e9b848931ec5119 --local-dir ../GiftEvalCTX
+python scripts/rules_study.py --data ../GiftEvalCTX           # choose the strengths, about 10 seconds
+python scripts/rules_study.py --data ../GiftEvalCTX --final   # the final check
+python scripts/plot.py --data ../GiftEvalCTX
+```
+
+No GPU is needed. The data is about 250 MB.
+
+[Plan and rules](docs/PLAN.md) · [Ideas log](docs/ideas-log.md) · [Learning and interview notes](NOTES.md) · [Results](results/README.md) · [Sources](NOTICE.md)

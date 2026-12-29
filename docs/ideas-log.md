@@ -24,8 +24,14 @@ Train a gate using past context reliability and forecast disagreement. Test stal
 
 ## Tried: worked
 
-No benchmark runs yet. Record the idea, score change, uncertainty and run link here.
+| Idea | Result | Note |
+|---|---|---|
+| Rebuild the official scoring | All 24 leaderboard entries match | `scoring.py` |
+| Write the effects into a standard forecast with rules (a simple version of idea 2) | 0.844 to 0.526 on ten untouched sources, difference −0.318 [−0.521, −0.183] | [rules.json](../results/rules.json) |
+| Control for idea 1: effects of another example | 1.190, worse than naive | The content of the effects matters. Shows also why idea 3, ignoring bad advice, is needed |
 
 ## Tried: did not work (and why)
 
-No failed experiments recorded. Include failures and inconclusive comparisons with the evidence and next decision.
+| Idea | Result | Why |
+|---|---|---|
+| Scale the seasonal cycles to the named height | 0.573 to 0.577 (half strength) and 0.581 (full) on the development sources | Not investigated. Switched off |

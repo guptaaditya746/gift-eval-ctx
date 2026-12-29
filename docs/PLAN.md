@@ -1,10 +1,10 @@
 # First reproducible run
 
-[Project page](https://huggingface.co/spaces/Salesforce/GIFT-Eval-CTX) · [Technical reference](https://huggingface.co/datasets/Salesforce/GIFT-CTX)
+[Project page](https://huggingface.co/spaces/Salesforce/GIFT-Eval-CTX) · [Technical reference](https://huggingface.co/datasets/Salesforce/GiftEvalCTX)
 
 ## 1. Prepare inputs
 
-Pin the dataset revision. Store series IDs, cutoffs, horizons and the timestamp of each context item. Verify that every input was available at forecast time.
+Pin the dataset revision. Store series IDs, cutoffs, horizons and the timestamp of each context item. The effects are made from the real future (dataset card), so no input check can turn this into a real forecast. State it with every result.
 
 ## 2. Establish the reference
 
