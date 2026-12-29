@@ -1,5 +1,7 @@
 # GIFT-Eval-CTX: what is a hint about the future worth?
 
+**Interview prep:** [60-second pitch, questions, bugs to find and CV bullets](docs/interview.md)
+
 [Research guide](research/README.md) · [Paper draft](research/manuscript.md) · [Remote runs](research/REMOTE.md)
 
 **Question.** A forecast gets a hint, for example "a peak of this height between step 22 and step 33". Do you need a large language model to use it, or are simple rules enough?
