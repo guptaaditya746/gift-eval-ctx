@@ -8,6 +8,8 @@
 
 ![Scores on untouched sources](docs/figures/scores.png)
 
+**Status** · Main study done on 10 untouched sources. A follow-up gate study is a diagnostic only (see the end).
+
 > **Read this first.** In this benchmark, the hints are made **from the real future**. So this measures how well a method *uses* correct information. It is not real forecasting, and nobody would have these hints in practice.
 
 ## One example
@@ -67,10 +69,21 @@ No GPU is needed. The data is about 250 MB.
 
 [Plan and rules](docs/PLAN.md) · [Ideas log](docs/ideas-log.md) · [Learning and interview notes](NOTES.md) · [Results](results/README.md) · [Sources](NOTICE.md)
 
-## When to ignore a hint
+## Follow-up: can a gate learn when to ignore a hint?
 
-The 32-unit gate reduced relative MASE from 1.181 to 0.859 with mismatched effects. It still lost to the history forecast (0.842). With correct future-derived effects, gating increased error from 0.522 to 0.654. These are retrospective hint-use diagnostics on 3266 previously studied windows. The gate accepted 47.6% of mismatches and 65.8% of correct hints. [Measurements](results/reliability.json) · [Run instructions](docs/experiment-log.md) · [Cluster guide](docs/slurm-guide.md)
+Real hints can be wrong. So the follow-up trains a small gate that decides, per example, whether to use the hint or fall back to the history-only forecast. It is tested with correct hints and with hints taken from another example (wrong hints).
 
-## Failure analysis across ten hint permutations
+![Always applying hints versus a learned gate, with correct and wrong hints](docs/figures/reliability.png)
 
-Weighting the gate by the cost of a wrong choice cut clean relative error from 0.654 to 0.582. With shuffled hints it increased mean error from 0.873 to 0.908. Ignoring effects scored 0.842 in the corrupted arm. Neither learned policy cleared both controls. These effects use the true future. [Measurements](results/repeated.json) · [Run instructions](docs/experiment-log.md) · [Cluster guide](docs/slurm-guide.md)
+| Policy | Correct hints | Wrong hints (mean of 10 shuffles) |
+|---|--:|--:|
+| History only, ignore every hint | 0.842 | 0.842 |
+| Always apply the hint | **0.522** | 1.216 |
+| Learned gate | 0.654 | 0.873 |
+| Gate that weighs the cost of each mistake | 0.582 | 0.908 |
+
+Relative MASE, lower is better. **Neither gate beat both simple choices.** With correct hints, "always apply" is best. With wrong hints, "history only" is best. The gate lands in between. In the first shuffle it accepted 66% of correct hints but also 48% of wrong ones.
+
+The chart shows the first shuffle of wrong hints; the table averages all 10. These 3,266 test windows from 9 sources had already been used in the main study, so this is a diagnostic, not a fresh test. The hints still come from the real future. [Gate numbers](results/reliability.json) · [Shuffle numbers](results/repeated.json) · [How to rerun](docs/experiment-log.md) · [Cluster guide](docs/slurm-guide.md)
+
+**Next:** pick the gate threshold on a development-only mix of good and bad hints, then test it once on a separate set of sources ([next steps](docs/next-steps.md)).
