@@ -1,0 +1,15 @@
+{
+  "project": "gift-eval-ctx",
+  "title": "Reliability of context",
+  "parameter": "gate threshold",
+  "grid": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "metric": "relative MASE",
+  "direction": "min",
+  "group": "data source",
+  "baseline": "existing four rules",
+  "candidate": "confidence-gated effects"
+}
