@@ -81,7 +81,7 @@ The rules follow it blindly and end up worse than the naive forecast (1.19). In 
 
 ## 5. For the CV
 
-- Showed that four transparent rules cut the error of standard time series forecasts by 38% on ten untouched data sources when correct future hints are given (GIFT-Eval-CTX, 10,000 examples).
+- Showed that four transparent rules cut the error of standard time series forecasts by 38% on ten untouched data sources when correct future hints are given (GIFT-Eval-CTX, 3,267 examples).
 - Rebuilt the official scoring and matched all 24 leaderboard entries; used a pre-written success rule, a wrong-hint control and intervals over data sources.
 
 *If asked about your part:* say openly that you worked with an AI assistant, then explain one decision and its reason.
