@@ -55,6 +55,14 @@ Error relative to the seasonal naive forecast, lower is better. **Ten data sourc
 - With wrong hints the rules are worse than the naive forecast. They trust every hint, which is dangerous in practice.
 - The published scores come from the benchmark's authors and other teams. We ran none of those models. Our scoring gives the same number as the official leaderboard for all 24 entries.
 
+## Full benchmark: all 10,000 examples (new)
+
+The same frozen rules, scored on **every** example with the official metric and the official leaderboard code: **0.544** relative MASE (Moirai-2 start: 0.782 alone, 0.544 with the rules, difference −0.238 [−0.347, −0.164]; wrong hints 1.070). That would place **5th of 26** on the public board, behind four language-model entries (best 0.409), and below the paper's own "Moirai-2 + Rules" (0.608, read from the paper; it publishes no per-example results, so there is no interval for that gap).
+
+![Rules on all 10,000 examples, and the leaderboard with our entries](docs/figures/leaderboard_entry.png)
+
+> **Limits.** The rule strengths were tuned on 10 of these 20 sources, so this is not a clean held-out entry. The hints come from the real future, so this measures hint use, not forecasting. Nothing was submitted. [Numbers](results/leaderboard_entry.json) · [How to rerun](docs/experiment-log.md)
+
 ## Run it
 
 ```bash
@@ -89,3 +97,8 @@ Relative MASE, lower is better. **Neither gate beat both simple choices.** With 
 The chart shows the first shuffle of wrong hints; the table averages all 10. These 3,266 test windows from 9 sources had already been used in the main study, so this is a diagnostic, not a fresh test. The hints still come from the real future. [Gate numbers](results/reliability.json) · [Shuffle numbers](results/repeated.json) · [How to rerun](docs/experiment-log.md) · [Cluster guide](docs/slurm-guide.md)
 
 **Next:** pick the gate threshold on a development-only mix of good and bad hints, then test it once on a separate set of sources ([next steps](docs/next-steps.md)).
+
+## Open work
+
+- **Question for the owner:** two entries are written in the official leaderboard format and scored with the official code, but not submitted. Submit one? If yes, the entry text must say "rule strengths tuned on 10 of the 20 sources".
+- Rebuild the paper's own rules and compare on the same examples with an interval (To-try idea 1, step 2).

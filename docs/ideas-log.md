@@ -92,6 +92,7 @@ The repo already rebuilt the official score and showed that four rules give 0.52
 | Rebuild the official scoring | All 24 leaderboard entries match | `scoring.py` |
 | Write the effects into a standard forecast with rules (a simple version of idea 2) | 0.844 to 0.526 on ten untouched sources, difference −0.318 [−0.521, −0.183] | [rules.json](../results/rules.json) |
 | Control for idea 1: effects of another example | 1.190, worse than naive | The content of the effects matters. Shows also why idea 3, ignoring bad advice, is needed |
+| To try 1, "A fair, complete leaderboard entry for the rules", steps 1 and 4 (29 Dec 2026) | All 10,000 examples, official metric and Space code: 0.544 (Moirai-2 start: 0.782 to 0.544, −0.238 [−0.347, −0.164]; wrong hints 1.070). Paper's Moirai-2 + Rules: 0.608. Rank 5 of 26 | Strengths frozen, tuned on 10 of the 20 sources; no interval against the paper (no per-example results). Steps 2 and 3 not done. [leaderboard_entry.json](../results/leaderboard_entry.json) |
 
 ## Tried: did not work (and why)
 
